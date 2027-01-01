@@ -77,7 +77,7 @@ const fails=new Map();
 function blocked(key){ const f=fails.get(key); return !!(f&&f.until>Date.now()); }
 function fail(key,max,win,lock){ const t=Date.now(); let f=fails.get(key); if(!f||t-f.first>win) f={n:0,first:t,until:0,win}; f.n++; if(f.n>=max) f.until=t+lock; fails.set(key,f); }
 const ipOf=req=>TRUST?(String(req.headers['x-forwarded-for']||'').split(',')[0].trim()||req.socket.remoteAddress):req.socket.remoteAddress;
-const TEACHER_ONLY=/^(key:|cfg:|res:|bank:|man:|gobank:|gores:|arc:|cal:)/;
+const TEACHER_ONLY=/^(key:|cfg:|res:|bank:|man:|gobank:|gores:|arc:)/;
 const role=req=>{ const t=req.headers['x-teacher']; return t&&tokOk(t)?'teacher':'student'; };
 const nisOf=req=>String(req.headers['x-nis']||'').slice(0,20);
 function canRead(k,r,nis){
